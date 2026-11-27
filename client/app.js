@@ -46,8 +46,24 @@ function joinRoom() {
 
 socket.on("roomCreated", (room) => {
 
-    alert(`방이 생성되었습니다!\n\n방 코드 : ${room.code}`);
+    document.getElementById("homeScreen").style.display = "none";
+    document.getElementById("lobbyScreen").style.display = "block";
 
-    console.log(room);
+    document.getElementById("roomCodeText").innerText = room.code;
+
+    document.getElementById("playerCount").innerText =
+        `${room.players.length}/6`;
+
+    const playerList = document.getElementById("playerList");
+
+    playerList.innerHTML = "";
+
+    room.players.forEach((player, index) => {
+
+        playerList.innerHTML += `
+            <p>${index === 0 ? "👑" : "😀"} ${player.nickname}</p>
+        `;
+
+    });
 
 });
