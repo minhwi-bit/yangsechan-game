@@ -16,6 +16,14 @@ app.use(express.static("client"));
 io.on("connection", (socket) => {
   console.log(`접속: ${socket.id}`);
 
+socket.on("createRoom", (data) => {
+    console.log("방 생성 요청", data);
+});
+
+socket.on("joinRoom", (data) => {
+    console.log("방 참가 요청", data);
+});
+
   socket.on("disconnect", () => {
     console.log(`퇴장: ${socket.id}`);
   });
