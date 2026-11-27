@@ -13,15 +13,51 @@
 
 <div class="box">
 
-<h1>🎮 양세찬 게임</h1>
+    <!-- 메인 화면 -->
+    <div id="homeScreen">
 
-<input id="nickname" placeholder="닉네임">
+        <h1>🎮 양세찬 게임</h1>
 
-<input id="roomCode" placeholder="방 코드">
+        <input
+            id="nickname"
+            type="text"
+            placeholder="닉네임 입력"
+        >
 
-<button onclick="createRoom()">방 만들기</button>
+        <input
+            id="roomCode"
+            type="text"
+            placeholder="방 코드 입력"
+        >
 
-<button onclick="joinRoom()">방 참가</button>
+        <button onclick="createRoom()">
+            방 만들기
+        </button>
+
+        <button onclick="joinRoom()">
+            방 참가
+        </button>
+
+    </div>
+
+    <!-- 대기실 -->
+    <div id="lobbyScreen" style="display:none;">
+
+        <h2>🏠 대기실</h2>
+
+        <p>
+            <strong>방 코드</strong>
+        </p>
+
+        <h3 id="roomCodeText">-</h3>
+
+        <p id="playerCount">
+            1 / 6
+        </p>
+
+        <div id="playerList"></div>
+
+    </div>
 
 </div>
 
