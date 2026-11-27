@@ -18,7 +18,15 @@ io.on("connection", (socket) => {
   console.log(`접속: ${socket.id}`);
 
 socket.on("createRoom", (data) => {
-    console.log("방 생성 요청", data);
+
+    const room = createRoom(socket.id, data.nickname);
+
+    socket.join(room.code);
+
+    socket.emit("roomCreated", room);
+
+    console.log(`${data.nickname} 방 생성 : ${room.code}`);
+
 });
 
 socket.on("joinRoom", (data) => {
