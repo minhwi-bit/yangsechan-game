@@ -43,3 +43,11 @@ function joinRoom() {
     });
 
 }
+
+socket.on("roomCreated", (room) => {
+
+    alert(`방이 생성되었습니다!\n\n방 코드 : ${room.code}`);
+
+    console.log(room);
+
+});
