@@ -1,7 +1,14 @@
+const socket = io();
+
 const nicknameInput = document.getElementById("nickname");
 const roomCodeInput = document.getElementById("roomCode");
 
+socket.on("connect", () => {
+    console.log("서버 연결 성공");
+});
+
 function createRoom() {
+
     const nickname = nicknameInput.value.trim();
 
     if (!nickname) {
@@ -9,10 +16,14 @@ function createRoom() {
         return;
     }
 
-    alert("방 만들기 기능은 다음 단계에서 연결됩니다.");
+    socket.emit("createRoom", {
+        nickname
+    });
+
 }
 
 function joinRoom() {
+
     const nickname = nicknameInput.value.trim();
     const roomCode = roomCodeInput.value.trim().toUpperCase();
 
@@ -26,5 +37,9 @@ function joinRoom() {
         return;
     }
 
-    alert("방 참가 기능은 다음 단계에서 연결됩니다.");
+    socket.emit("joinRoom", {
+        nickname,
+        roomCode
+    });
+
 }
